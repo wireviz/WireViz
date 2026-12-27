@@ -1,0 +1,31 @@
+text: + S
+text: 0.2 m
+text: 1:WH
+text: 24 AWG
+text: 2:BN
+text: 3:GN
+text: 3x
+text: BK
+text: Cross-section
+text: Dash
+text: Dot
+text: Ground
+text: Key
+text: Key:R:Dash
+text: Key:S:Ground
+text: Key:S:Ground
+text: Key:T:Dot
+text: Phone Connector
+text: R
+text: S
+text: SN:Shield
+text: T
+text: Tip, Ring, and Sleeve
+text: W1
+text: male 3.5
+title: Key
+title: Key:e--W1:w
+title: Key:e--W1:w
+title: Key:e--W1:w
+title: Key:e--W1:w
+title: W1

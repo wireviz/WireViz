@@ -1,0 +1,71 @@
+text: 0.2 m
+text: 0.25 mm² (24 AWG)
+text: 1
+text: 1
+text: 1
+text: 1
+text: 2
+text: 2
+text: 2
+text: 2
+text: 2-pin
+text: 2-pin
+text: 2-pin
+text: 2-pin
+text: 6x
+text: BK
+text: BK
+text: BK
+text: GND
+text: GND
+text: GND
+text: GND
+text: Molex Micro-Fit
+text: Molex Micro-Fit
+text: Molex Micro-Fit
+text: Molex Micro-Fit
+text: RD
+text: RD
+text: RD
+text: VCC
+text: VCC
+text: VCC
+text: VCC
+text: W1
+text: X1
+text: X1:1:GND
+text: X1:1:GND
+text: X1:1:GND
+text: X1:2:VCC
+text: X1:2:VCC
+text: X1:2:VCC
+text: X2
+text: X2:1:GND
+text: X2:2:VCC
+text: X3
+text: X3:1:GND
+text: X3:2:VCC
+text: X4
+text: X4:1:GND
+text: X4:2:VCC
+text: female
+text: female
+text: female
+text: male
+title: W1
+title: W1:e--X2:w
+title: W1:e--X2:w
+title: W1:e--X3:w
+title: W1:e--X3:w
+title: W1:e--X4:w
+title: W1:e--X4:w
+title: X1
+title: X1:e--W1:w
+title: X1:e--W1:w
+title: X1:e--W1:w
+title: X1:e--W1:w
+title: X1:e--W1:w
+title: X1:e--W1:w
+title: X2
+title: X3
+title: X4

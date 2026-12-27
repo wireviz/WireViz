@@ -26,6 +26,7 @@ When contributing to this repository, please [submit a new issue](https://github
 1. Commit your code changes to this feature branch.
 1. Push the changes to your fork.
 1. Please format your code using [`isort`](https://pycqa.github.io/isort/) 5.11.5 and [`black`](https://black.readthedocs.io) 23.3.0 before submitting (`pip install isort==5.11.5 black==23.3.0`). Newer versions format unchanged code differently, which causes unrelated changes and merge conflicts.
+1. Run the tests as described in [testing.md](testing.md), and add tests for your changes.
 1. Submit a new pull request, using `dev` as the base branch.
   - If your code changes or extends the WireViz YAML syntax, be sure to update the [syntax description document](https://github.com/wireviz/WireViz/blob/dev/docs/syntax.md) in your PR.
 1. Please include in the PR description (and optionally also in the commit message body) a reference (# followed by issue number) to the issue where the suggested changes are discussed.
@@ -36,6 +37,7 @@ When contributing to this repository, please [submit a new issue](https://github
 - Always consider `git rebase` before `git merge` when joining commits from different branches, to keep the commit history simple and easier to read.
 - If the `dev` branch has advanced since your fork, consider rebasing onto the current state to avoid merge conflicts.
 - Avoid committing changes to generated files in PRs (examples, tutorials, etc.) to reduce merging conflicts. The owner will rebuild them.
+- Do commit changed or new regression references in `tests/references/` together with the code change or new test input that causes them (see [testing.md](testing.md)). They do not depend on the Graphviz version, so they only change when the output really changes.
 - For complex PRs, consider [interactively rebasing](https://thoughtbot.com/blog/git-interactive-rebase-squash-amend-rewriting-history) your contribution to remove intermediate commits and clean up the commit history.
 - Feel free to submit a [draft PR](https://github.blog/2019-02-14-introducing-draft-pull-requests/) for your work-in-progress. This lets other contributors comment on and review your code, while clearly marking it as not ready for merging.
 
