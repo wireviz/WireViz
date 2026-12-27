@@ -12,6 +12,10 @@ references in tests/references/ (same relative path as the input):
 
 The PNG output is only checked to be a valid file.
 
+Each input is also parsed from its path as a str, from a YAML string and
+from a dict, returning SVG and PNG data in memory; the SVG content is compared with the same
+<name>.svg.txt reference.
+
 The generated example files next to the inputs (for browsing) are not used.
 After an intended change of output, or for a new input, update the
 references with `python -m pytest --update-references` and commit them.
@@ -23,6 +27,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pytest
+import yaml
 
 from wireviz.wireviz import parse
 
@@ -37,6 +42,7 @@ INPUT_GLOBS = [
 INPUTS = sorted({p for pattern in INPUT_GLOBS for p in ROOT.glob(pattern)})
 INPUT_IDS = [str(p.relative_to(ROOT)) for p in INPUTS]
 OUTPUT_FORMATS = ("gv", "tsv", "svg", "png", "html")
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 SVG_NS = "{http://www.w3.org/2000/svg}"
 
 
@@ -159,7 +165,24 @@ def test_output_matches_reference(yaml_file, suffix, outputs, request):
 @pytest.mark.parametrize("yaml_file", INPUTS, ids=INPUT_IDS)
 def test_png_is_valid(yaml_file, outputs):
     png = outputs(yaml_file) / f"{yaml_file.stem}.png"
-    assert png.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+    assert png.read_bytes().startswith(PNG_SIGNATURE)
+
+
+@pytest.mark.parametrize("yaml_file", INPUTS, ids=INPUT_IDS)
+@pytest.mark.parametrize("input_kind", ["path", "string", "dict"])
+def test_in_memory_output_matches_reference(yaml_file, input_kind):
+    text = read(yaml_file)
+    inp = {
+        "path": str(yaml_file),  # a path given as str, not as Path
+        "string": text,
+        "dict": yaml.safe_load(text),
+    }[input_kind]
+    # Inputs that are not files need the folder for resolving image paths.
+    svg, png = parse(inp, return_types=("svg", "png"), image_paths=[yaml_file.parent])
+    assert png.startswith(PNG_SIGNATURE)
+    reference = reference_path(yaml_file, ".svg.txt")
+    assert reference.is_file(), f"missing reference {reference.relative_to(ROOT)}"
+    assert svg_content(svg) == read(reference)
 
 
 def test_no_reference_without_input():

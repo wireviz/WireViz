@@ -81,6 +81,12 @@ on every computer:
 The PNG output is only checked to be a valid file. Line endings are
 ignored, so the tests also pass with CRLF line endings on Windows.
 
+The test also calls WireViz as a library with the file path as a string,
+and with the YAML data as a string and as a dict, returning the diagram in
+memory instead of writing files. The returned SVG content is compared with
+the same `.svg.txt` reference, and the returned PNG data is checked to be
+valid.
+
 ## Which generated files to commit
 
 There are two kinds of generated files, with different rules:
