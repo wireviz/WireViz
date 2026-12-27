@@ -31,7 +31,11 @@ groups = {
         "path": dir / "examples",
         "prefix": "demo",
     },
-    **{p.stem: {"path": p} for p in (dir / "tests").glob("**")},
+    **{
+        p.stem: {"path": p}
+        for p in (dir / "tests").glob("**")
+        if p.is_dir() and p.name != "__pycache__"
+    },
 }
 
 input_extensions = [".yml"]

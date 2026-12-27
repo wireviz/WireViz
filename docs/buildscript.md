@@ -25,6 +25,7 @@ Possible group names:
   - `examples` to process `examples/{readme.md,ex*.*}`
   - `tutorial` to process`tutorial/{readme.md,tutorial*.*}`
   - `demos` to process`examples/demo*.*`
+  - the name of a folder below `tests/` (e.g. `bom`, `rendering`) to process `tests/<name>/*.*`
 
   Affected filetypes: `.gv`, `.tsv`, `.png`, `.svg`, `.html`
 
