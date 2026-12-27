@@ -24,6 +24,9 @@ setup(
         "pyyaml",
         "tabulate",
     ],
+    extras_require={
+        "test": ["pytest"],
+    },
     license="GPLv3",
     keywords="cable connector hardware harness wiring wiring-diagram wiring-harness",
     url=APP_URL,

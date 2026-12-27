@@ -1,2 +1,8 @@
 [tool.isort]
 profile = "black"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+# A known-bug test marked xfail must fail; when the bug is fixed, remove the marker.
+xfail_strict = true
