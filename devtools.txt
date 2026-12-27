@@ -3,8 +3,11 @@
 # pip install -r devtools.txt
 
 # Code formatting
-black  # black src/wireviz/*.py
-isort  # isort src/wireviz/*py
+# Pinned to the versions used for the v0.4.1 formatting commits (73f56b2,
+# 828de3f); newer black versions change the style. Upgrade both together
+# with a full reformat commit.
+black==23.3.0  # black src/wireviz/*.py
+isort==5.11.5  # isort src/wireviz/*py
 
 # Development aids
 pudb       # import pudb; pudb.set_trace()
