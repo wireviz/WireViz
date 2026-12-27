@@ -193,5 +193,7 @@ def test_no_reference_without_input():
         str(path.relative_to(ROOT))
         for path in REFERENCES.rglob("*")
         if path.is_file() and path.name != ".gitignore" and path not in expected
+        # tests/test_paths.py checks its own references
+        and path.parent != REFERENCES / "paths"
     ]
     assert not orphans, "references without input (delete them): " + ", ".join(orphans)

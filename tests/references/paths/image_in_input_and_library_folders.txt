@@ -1,0 +1,9 @@
+varies between runs:
+---
+exit: ok
+image: lib1/images/con.png
+template: <built-in>
+---
+exit: ok
+image: src/sub/images/con.png
+template: <built-in>

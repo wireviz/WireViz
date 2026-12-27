@@ -1,0 +1,3 @@
+exit: ok
+image: lib1/images/con.png
+template: <built-in>

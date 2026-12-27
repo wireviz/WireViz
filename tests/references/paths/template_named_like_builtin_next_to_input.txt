@@ -1,0 +1,3 @@
+exit: ok
+image: src/sub/images/con.png
+template: src/sub/simple.html

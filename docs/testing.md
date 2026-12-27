@@ -96,6 +96,22 @@ can change without breaking the tests. It also checks that WireViz starts
 in each supported way: the installed `wireviz` command,
 `python -m wireviz.wv_cli` and `python src/wireviz/wv_cli.py`.
 
+### Paths to images and templates (`tests/test_paths.py`)
+
+Each scenario builds a small project with several input folders (main
+input, `--prepend` files, extra image folders) and records what happens:
+the exit status or error, which image files end up in the diagram
+(relative to the project folder), and which HTML template is used. The
+record is compared with `tests/references/paths/<scenario>.txt`.
+
+The records describe the current behavior, whether right or wrong, so any
+change in how paths are handled shows up as a reference difference: an
+intended change is accepted with `--update-references`, like other output.
+Scenarios where several folders contain the same relative path are run
+several times with different hash seeds, to detect results that vary
+between runs; if the runs disagree, the record says "varies between runs"
+and lists the variants.
+
 ## Which generated files to commit
 
 There are two kinds of generated files, with different rules:
