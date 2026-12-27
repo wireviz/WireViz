@@ -87,6 +87,15 @@ memory instead of writing files. The returned SVG content is compared with
 the same `.svg.txt` reference, and the returned PNG data is checked to be
 valid.
 
+### Command line (`tests/test_cli.py`)
+
+Runs the `wireviz` command with its options (`-f`, `-o`, `-O`, `-p`, `-V`,
+several input files) and compares the generated files with the same
+references. The messages printed while running are not checked, so they
+can change without breaking the tests. It also checks that WireViz starts
+in each supported way: the installed `wireviz` command,
+`python -m wireviz.wv_cli` and `python src/wireviz/wv_cli.py`.
+
 ## Which generated files to commit
 
 There are two kinds of generated files, with different rules:
