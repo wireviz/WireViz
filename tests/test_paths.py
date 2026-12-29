@@ -346,6 +346,19 @@ def test_path_handling_matches_reference(name, tmp_path, request):
     assert actual == read(reference)
 
 
+SEED_SCENARIOS = [name for name, scenario in SCENARIOS.items() if scenario.get("seeds")]
+
+
+# Not strict: all runs can agree by chance (about 0.2 % for 10 runs).
+@pytest.mark.xfail(reason="#519: random image search order", strict=False)
+@pytest.mark.parametrize("name", SEED_SCENARIOS)
+def test_same_image_in_every_run(name, tmp_path):
+    scenario = SCENARIOS[name]
+    project = tmp_path / "project"
+    create_project(project, scenario["files"])
+    assert not run_cli_with_seeds(project, scenario).startswith("varies")
+
+
 def test_no_path_reference_without_scenario():
     expected = {PATH_REFERENCES / f"{name}.txt" for name in SCENARIOS}
     orphans = [
