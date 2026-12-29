@@ -359,6 +359,45 @@ def test_same_image_in_every_run(name, tmp_path):
     assert not run_cli_with_seeds(project, scenario).startswith("varies")
 
 
+# parse() has a mutable default image_paths=[] and appends the input folder
+# to the list it gets, see
+# https://github.com/wireviz/WireViz/issues/519#issuecomment-8198109661
+MUTABLE_DEFAULT = "#519: parse() changes its image_paths list"
+
+
+@pytest.mark.xfail(reason=MUTABLE_DEFAULT)
+def test_earlier_input_folder_is_not_searched(tmp_path):
+    create_project(
+        tmp_path,
+        {
+            "first/harness.yml": INPUT,
+            "first/images/con.png": "IMAGE",
+            "second/harness.yml": INPUT,
+        },
+    )
+    parse(tmp_path / "first/harness.yml", return_types="harness")
+    with pytest.raises(Exception, match="was not found"):
+        parse(tmp_path / "second/harness.yml", return_types="harness")
+
+
+@pytest.mark.xfail(reason=MUTABLE_DEFAULT)
+def test_image_paths_of_the_caller_are_unchanged(tmp_path):
+    create_project(tmp_path, {"src/harness.yml": INPUT, "src/images/con.png": "IMAGE"})
+    folders = [tmp_path / "lib"]
+    parse(tmp_path / "src/harness.yml", return_types="harness", image_paths=folders)
+    assert folders == [tmp_path / "lib"]
+
+
+@pytest.mark.xfail(reason=MUTABLE_DEFAULT)
+def test_image_paths_as_str_with_file_input(tmp_path):
+    create_project(tmp_path, {"src/harness.yml": INPUT, "lib/images/con.png": "IMAGE"})
+    parse(
+        tmp_path / "src/harness.yml",
+        return_types="harness",
+        image_paths=str(tmp_path / "lib"),
+    )
+
+
 def test_no_path_reference_without_scenario():
     expected = {PATH_REFERENCES / f"{name}.txt" for name in SCENARIOS}
     orphans = [
