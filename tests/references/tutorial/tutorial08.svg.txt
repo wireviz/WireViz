@@ -1,0 +1,127 @@
+text: 0.25 mm²
+text: 0.25 mm²
+text: 1
+text: 1
+text: 1
+text: 1
+text: 1
+text: 1
+text: 1
+text: 1 m
+text: 1 m
+text: 1:BN
+text: 2
+text: 2
+text: 2
+text: 2:RD
+text: 3
+text: 3
+text: 3
+text: 3:OG
+text: 4
+text: 4
+text: 4
+text: 4
+text: 4
+text: 4
+text: 4-pin
+text: 4-pin
+text: 4-pin
+text: 4:YE
+text: 4x
+text: 4x
+text: BK
+text: BK
+text: Cables R Us: 999-888-777
+text: CablesCo: ABC123
+text: Crimp, Molex KK 254, 22-30 AWG
+text: Crimp, Molex KK 254, 22-30 AWG
+text: Crimp, Molex KK 254, 22-30 AWG
+text: Digimouse: 1234
+text: Digimouse: 1234
+text: Digimouse: 1234
+text: Molex KK 254
+text: Molex KK 254
+text: Molex KK 254
+text: Molex: 08500030
+text: Molex: 08500030
+text: Molex: 08500030
+text: Molex: 22013047
+text: Molex: 22013047
+text: Molex: 22013047
+text: P/N: ABC, Molex: 45454, Mousikey: 9999
+text: P/N: ABC, Molex: 45454, Mousikey: 9999
+text: P/N: ABC, Molex: 45454, Mousikey: 9999
+text: P/N: CAB1
+text: P/N: CON4
+text: P/N: SLV-1
+text: P/N: WIRE1
+text: P/N: WIRE2
+text: P/N: WIRE2
+text: P/N: WIRE3
+text: RD
+text: Sleeve, Braided nylon, black, 3mm
+text: Test
+text: Test
+text: Test
+text: W1
+text: W2
+text: WireShack: 1001
+text: WireShack: 1002
+text: WireShack: 1002
+text: WireShack: 1009
+text: WiresCo: W1-BK
+text: WiresCo: W1-BK
+text: WiresCo: W1-RD
+text: WiresCo: W1-YE
+text: X1
+text: X1:1
+text: X1:1
+text: X1:2
+text: X1:2
+text: X1:3
+text: X1:3
+text: X1:4
+text: X1:4
+text: X2
+text: X2:1
+text: X2:2
+text: X2:3
+text: X2:4
+text: X3
+text: X3:1
+text: X3:2
+text: X3:3
+text: X3:4
+text: YE
+text: female
+text: female
+text: female
+text: m
+text: x
+text: x
+text: x
+text: x
+text: x
+text: x
+title: W1
+title: W1:e--X2:w
+title: W1:e--X2:w
+title: W1:e--X2:w
+title: W1:e--X2:w
+title: W2
+title: W2:e--X3:w
+title: W2:e--X3:w
+title: W2:e--X3:w
+title: W2:e--X3:w
+title: X1
+title: X1:e--W1:w
+title: X1:e--W1:w
+title: X1:e--W1:w
+title: X1:e--W1:w
+title: X1:e--W2:w
+title: X1:e--W2:w
+title: X1:e--W2:w
+title: X1:e--W2:w
+title: X2
+title: X3

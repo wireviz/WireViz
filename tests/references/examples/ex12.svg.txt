@@ -1,0 +1,55 @@
+text: 0.2 m
+text: 0.2 m
+text: 1
+text: 1
+text: 2
+text: 2
+text: 3
+text: 3
+text: 4
+text: 4
+text: 4x
+text: 4x
+text: 5
+text: 5
+text: 5-pin
+text: 5-pin
+text: BK
+text: BK
+text: BK
+text: BK
+text: BU
+text: BU
+text: Dupont 2.54mm
+text: Dupont 2.54mm
+text: GN
+text: GN
+text: RD
+text: RD
+text: W1
+text: W2
+text: X1
+text: X1:1
+text: X1:2
+text: X1:3
+text: X1:4
+text: X2
+text: X2:1
+text: X2:2
+text: X2:3
+text: X2:4
+text: female
+text: male
+title: W1
+title: W1:e--X1:w
+title: W1:e--X1:w
+title: W1:e--X1:w
+title: W1:e--X1:w
+title: W2
+title: X1
+title: X1:e--X2:w
+title: X2
+title: X2:e--W2:w
+title: X2:e--W2:w
+title: X2:e--W2:w
+title: X2:e--W2:w

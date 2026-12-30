@@ -120,6 +120,7 @@ pip3 install -e .
 ```
 
 If you would like to contribute to this project, make sure you read the [contribution guidelines](CONTRIBUTING.md)!
+See [testing.md](testing.md) for how to install the test tools and run the tests.
 
 ### How to run
 

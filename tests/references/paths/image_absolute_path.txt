@@ -1,0 +1,3 @@
+exit: ok
+image: shared/con.png
+template: <built-in>

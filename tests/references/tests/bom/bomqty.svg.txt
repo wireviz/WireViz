@@ -1,0 +1,84 @@
+text: 1
+text: 1
+text: 1
+text: 1
+text: 1.5 m
+text: 1.5 m Takes length times three
+text: 10 mm Takes 10 mm per populated pin
+text: 1:WH
+text: 2
+text: 2
+text: 2
+text: 2
+text: 2:BN
+text: 2x
+text: 3
+text: 3
+text: 3
+text: 3
+text: 3:GN
+text: 4
+text: 4
+text: 4
+text: 42
+text: 4:YE
+text: 4x
+text: 5
+text: 5
+text: 5
+text: 6
+text: 6
+text: 6-pin
+text: 6-pin
+text: 6.0 m Takes total length times three
+text: 8
+text: C1
+text: Contains additional components
+text: Containts additional components
+text: No additional components
+text: One
+text: One, no unit
+text: SKYBLUE
+text: TOMATO
+text: Takes number of connections
+text: Takes pincount times seven
+text: Takes wirecount times two
+text: Three centimeters
+text: Two kilometers
+text: W2
+text: X1
+text: X1:1
+text: X1:2
+text: X1:3
+text: X1:3
+text: X1:4
+text: X2
+text: X2:1
+text: X2:2
+text: X2:3
+text: X2:3
+text: X2:4
+text: cm
+text: km
+text: x
+text: x
+text: x
+text: x
+text: x
+text: x
+text: x
+text: x
+title: C1
+title: C1:e--X2:w
+title: C1:e--X2:w
+title: C1:e--X2:w
+title: W2
+title: W2:e--X2:w
+title: W2:e--X2:w
+title: X1
+title: X1:e--C1:w
+title: X1:e--C1:w
+title: X1:e--C1:w
+title: X1:e--W2:w
+title: X1:e--W2:w
+title: X2

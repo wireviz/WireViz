@@ -8,3 +8,8 @@ tutorial/* linguist-documentation
 **/*.html linguist-generated
 **/*.png linguist-generated
 **/*.svg linguist-generated
+
+# Regression references are reviewed like code, so show their diffs
+tests/references/** -linguist-generated
+# Keep the references identical on all platforms (also on Windows checkouts)
+tests/references/** text eol=lf

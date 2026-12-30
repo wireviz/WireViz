@@ -1,0 +1,4 @@
+# Regression references are committed (ignored as generated files elsewhere in tests/).
+!*.gv
+!*.tsv
+!*.html

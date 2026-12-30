@@ -1,0 +1,3 @@
+exit: ok
+image: extra/images/con.png
+template: <built-in>

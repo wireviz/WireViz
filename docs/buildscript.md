@@ -25,6 +25,7 @@ Possible group names:
   - `examples` to process `examples/{readme.md,ex*.*}`
   - `tutorial` to process`tutorial/{readme.md,tutorial*.*}`
   - `demos` to process`examples/demo*.*`
+  - the name of a folder below `tests/` (e.g. `bom`, `rendering`) to process `tests/<name>/*.*`
 
   Affected filetypes: `.gv`, `.tsv`, `.png`, `.svg`, `.html`
 
@@ -34,3 +35,4 @@ Possible group names:
 - Run `python build_examples.py` after any code changes to verify that it still is possible to process YAML-input from all groups without errors.
 - Run `python build_examples.py compare` after the rebuilding above to verify that the output differences are as expected after a code change.
 - Run `python build_examples.py restore` before adding and committing to avoid including changes to generated files after the rebuilding above.
+- The automated tests (see [testing.md](testing.md)) do not use the files built by this script. They compare the output with Graphviz-independent references in `tests/references/`, which are never changed by this script.

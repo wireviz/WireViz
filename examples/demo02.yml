@@ -37,11 +37,9 @@ connectors:
     <<: *molex_f # copying items from the template
     pinlabels: [GND, +5V, SCL, SDA, MISO, MOSI, SCK, N/C]
   X2:
-    <<: *molex_f
-    <<: *con_i2c # it is possible to copy from more than one template
+    <<: [*molex_f, *con_i2c] # it is possible to copy from more than one template
   X3:
-    <<: *molex_f
-    <<: *con_i2c
+    <<: [*molex_f, *con_i2c]
   X4:
     <<: *molex_f
     pinlabels: [GND, +12V, MISO, MOSI, SCK]

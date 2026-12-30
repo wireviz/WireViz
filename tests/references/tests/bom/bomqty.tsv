@@ -1,0 +1,16 @@
+#	Qty	Unit	Description	Designators
+1	1		Connector, Contains additional components, 6 pins	X2
+2	1		Connector, No additional components, 6 pins	X1
+3	1	m	Cable, Containts additional components, 4 wires	C1
+4	1		Wire, SKYBLUE	W2
+5	1		Wire, TOMATO	W2
+6	1		One	C1
+7	1		One, no unit	X2
+8	40	mm	Takes 10 mm per populated pin	X2
+9	4.5	m	Takes length times three	C1
+10	5		Takes number of connections	X2
+11	42		Takes pincount times seven	X2
+12	12.0	m	Takes total length times three	C1
+13	8		Takes wirecount times two	C1
+14	3	cm	Three centimeters	C1
+15	2	km	Two kilometers	X2
