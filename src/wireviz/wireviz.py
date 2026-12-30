@@ -31,7 +31,7 @@ def parse(
     output_formats: Union[None, str, Tuple[str]] = None,
     output_dir: Union[str, Path] = None,
     output_name: Union[None, str] = None,
-    image_paths: Union[Path, str, List] = [],
+    image_paths: Union[None, Path, str, List] = None,
 ) -> Any:
     """
     This function takes an input, parses it as a WireViz Harness file,
@@ -72,8 +72,8 @@ def parse(
             Required parameter if inp is not a path.
         image_paths (Path | str | List, optional):
             Paths to use when resolving any image paths included in the data.
-            Note: If inp is a path to a YAML file,
-            its parent directory will automatically be included in the list.
+            For a YAML file, search its directory first, then the supplied
+            directories in order.
 
     Returns:
         Depending on the return_types parameter, may return:
@@ -99,12 +99,17 @@ def parse(
         output_name = _get_output_name(yaml_file, output_name)
         output_file = output_dir / output_name
 
+    if image_paths is None:
+        image_paths = []
+    elif isinstance(image_paths, (str, Path)):
+        image_paths = [image_paths]
     if yaml_file:
-        # if reading from file, ensure that input file's parent directory
-        # is included in image_paths
-        default_image_path = yaml_file.parent.resolve()
-        if not default_image_path in [Path(x).resolve() for x in image_paths]:
-            image_paths.append(default_image_path)
+        parent = yaml_file.parent.resolve()
+        image_paths = [parent] + [
+            path
+            for path in image_paths
+            if path is not None and Path(path).resolve() != parent
+        ]
 
     # define variables =========================================================
     # containers for parsed component data and connection sets

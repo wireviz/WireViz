@@ -51,7 +51,9 @@ epilog = (
     default=[],
     multiple=True,
     type=Path,
-    help="YAML file to prepend to the input file (optional).",
+    help="YAML file to prepend to the input file (optional). "
+    "Relative images are searched for in the input file's directory first, "
+    "then in prepended files' directories in command-line order.",
 )
 @click.option(
     "-o",
@@ -144,16 +146,17 @@ def wireviz(file, format, prepend, output_dir, output_name, version):
         file_dir = file.parent
 
         yaml_input = prepend_input + yaml_input
-        image_paths = {file_dir}
+        image_paths = [file_dir]
         for p in prepend:
-            image_paths.add(Path(p).parent)
+            if p.parent not in image_paths:
+                image_paths.append(p.parent)
 
         wv.parse(
             yaml_input,
             output_formats=output_formats,
             output_dir=_output_dir,
             output_name=_output_name,
-            image_paths=list(image_paths),
+            image_paths=image_paths,
         )
 
     print()  # blank line after execution
